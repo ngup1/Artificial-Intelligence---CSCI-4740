@@ -1,0 +1,50 @@
+Problem 1: PUBLIC FACILITIES PROBLEM
+
+In this problem A 5×9 city grid contains 7 fixed spots (S) representing houses and schools. We must place 2 public facilities (pharmacies/clinics marked *) to 
+minimize total Manhattan distance from each spot to its nearest facility.
+
+Results:
+
+Hill Climing had a best cost of 21 with solitions {(4, 4), (1, 5)}
+
+Hill Climbing Random Restart had best cost of 16 with soltions {(2, 1), (2, 7)}
+
+Simmulated Annealing had best cost of 17 with solutions {(4,8), (2,2)}
+
+Analysis: 
+
+Hill Climbing achieved an okay cost of 21, but got stuck at a suboptimal local soltion at {(4,4), (1,5)}. This is an inherit drawback of Hill Climbing where there
+certainly were better soltions, but since we stopped continually improving we return the best solution we currently have. This isnt a devastatingly bad answer by any 
+means, but not as optimal as other results. Hill Climbing Random Restart significantly improved to 16 with a more balanced {(2,1), (2,7)} layout that spreads 
+coverage across both left and right spot clusters, demonstrating the power of multiple starting points. When we are able to explore other parts of the layout when we no
+longer improve, it is logical that the results will also improve. Simulated Annealing's best cost of 17 with solutions {(4,8), (2,2)} fell between 
+the two Hill Climbing soltions, but closer to the Hill Climing Restar. This suggests that it explored promising regions and found solid solutions, but didn't fully 
+but didn't fully escape local maximum solutions as effectively as random restarts. Random Restart wins for this facilities problem.
+
+PROBLEM 2: SPRINKLER PROBLEM
+
+In this problem 6×11 garden grid contains 10 fixed spots (S) representing critical patches of plants that must be watered. We place 3 sprinklers with the goal to
+maximize coverage of the plants while minimizing the number of sprinklers used.
+
+Results:
+
+Hill Climbing had a best cost of 3003 with results {(2, 4), (2, 7), (4, 10)} 
+
+Hill Climing Random Restart had a cost of 2003 with solutions {(4, 9), (1, 6), (3, 1)} 
+
+Simulated Annealing had a best cost of 4003 with soltions {(3, 5), (3, 9), (3, 4)} 
+
+Analysis:
+
+All three algorithms struggled significantly with this sprinkler coverage problem, failing to achieve full coverage (cost=3, since sprinkler += 1 cost and 
+uncovered plant += 1000 cost). Hill Climbing's cost of 3003 indicates 3 
+uncovered plants (1000×3 + 3 sprinklers), getting trapped in a local maximum where small moves couldn't improve coverage without worsening it elsewhere. Hill Climbing 
+Random Restart performed relatively best at 2003 (2 uncovered plants), showing restarts helped explore more starting configurations but still couldn't find a 
+full-coverage layout within 15 iterations. Simulated Annealing's worst performance at 4003 (4 uncovered) was sligthly surprising. Its probabilistic exploration should 
+have helped, but the high coverage penalty (a=1000) likely made it too conservative, rejecting moves for potential global gains. Its surprising that all of the search 
+algrothms struggled so much, but it will be interesting to see if lowering the penalty improves the Simulated Annealing score or others. 
+
+Update: Lowering the penalty to 10 DID improve the scores! HC: Best cost 23 (2 missed plants), HCR: 23 (2 missed plants), SA: 33 (3 missed plants).
+
+
+
